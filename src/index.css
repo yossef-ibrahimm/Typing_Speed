@@ -1,0 +1,247 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 220 20% 10%;
+    --foreground: 220 10% 90%;
+
+    --card: 220 20% 12%;
+    --card-foreground: 220 10% 90%;
+
+    --popover: 220 20% 14%;
+    --popover-foreground: 220 10% 90%;
+
+    --primary: 175 80% 50%;
+    --primary-foreground: 220 20% 10%;
+
+    --secondary: 220 15% 18%;
+    --secondary-foreground: 220 10% 75%;
+
+    --muted: 220 15% 20%;
+    --muted-foreground: 220 10% 50%;
+
+    --accent: 175 80% 50%;
+    --accent-foreground: 220 20% 10%;
+
+    --destructive: 0 65% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 145 65% 45%;
+    --success-foreground: 145 80% 95%;
+
+    --warning: 35 90% 55%;
+    --warning-foreground: 35 90% 10%;
+
+    --border: 220 15% 20%;
+    --input: 220 15% 18%;
+    --ring: 175 80% 50%;
+
+    --radius: 0.75rem;
+
+    /* Typing specific colors */
+    --typing-correct: 175 80% 50%;
+    --typing-incorrect: 0 65% 55%;
+    --typing-pending: 220 10% 40%;
+    --typing-current: 175 80% 60%;
+    --typing-caret: 175 80% 60%;
+
+    /* Keyboard colors */
+    --key-bg: 220 15% 16%;
+    --key-active: 175 80% 50%;
+    --key-error: 0 65% 55%;
+    --key-border: 220 15% 25%;
+
+    /* Analytics colors */
+    --chart-1: 175 80% 50%;
+    --chart-2: 270 60% 60%;
+    --chart-3: 35 90% 55%;
+    --chart-4: 145 65% 45%;
+    --chart-5: 0 65% 55%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(175 80% 50%) 0%, hsl(200 80% 50%) 100%);
+    --gradient-glow: radial-gradient(ellipse at center, hsl(175 80% 50% / 0.15) 0%, transparent 70%);
+
+    /* Shadows */
+    --shadow-glow: 0 0 40px -10px hsl(175 80% 50% / 0.4);
+    --shadow-card: 0 4px 20px -5px hsl(0 0% 0% / 0.3);
+
+    --sidebar-background: 220 20% 10%;
+    --sidebar-foreground: 220 10% 90%;
+    --sidebar-primary: 175 80% 50%;
+    --sidebar-primary-foreground: 220 20% 10%;
+    --sidebar-accent: 220 15% 18%;
+    --sidebar-accent-foreground: 220 10% 90%;
+    --sidebar-border: 220 15% 20%;
+    --sidebar-ring: 175 80% 50%;
+  }
+
+  .dark {
+    --background: 220 20% 10%;
+    --foreground: 220 10% 90%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  .typing-container {
+    @apply relative font-mono text-2xl leading-relaxed tracking-wide;
+  }
+
+  .typing-char {
+    @apply transition-all duration-75 ease-out;
+  }
+
+  .typing-char-correct {
+    color: hsl(var(--typing-correct));
+    text-shadow: 0 0 10px hsl(var(--typing-correct) / 0.3);
+  }
+
+  .typing-char-incorrect {
+    color: hsl(var(--typing-incorrect));
+    @apply bg-destructive/20 rounded px-0.5 -mx-0.5;
+    text-shadow: 0 0 10px hsl(var(--typing-incorrect) / 0.3);
+    animation: shake-char 0.2s ease-in-out;
+  }
+
+  @keyframes shake-char {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-2px); }
+    75% { transform: translateX(2px); }
+  }
+
+  .typing-char-pending {
+    color: hsl(var(--typing-pending));
+  }
+
+  .typing-char-current {
+    @apply relative;
+    color: hsl(var(--foreground));
+  }
+
+  .typing-caret {
+    @apply absolute w-0.5 h-8 rounded-full;
+    background: hsl(var(--typing-caret));
+    left: -1px;
+    top: 50%;
+    transform: translateY(-50%);
+    animation: caret-blink 1s ease-in-out infinite, caret-glow 1s ease-in-out infinite;
+    box-shadow: 0 0 8px hsl(var(--typing-caret) / 0.6);
+  }
+
+  @keyframes caret-glow {
+    0%, 100% { box-shadow: 0 0 8px hsl(var(--typing-caret) / 0.6); }
+    50% { box-shadow: 0 0 16px hsl(var(--typing-caret) / 0.8); }
+  }
+
+  .key {
+    @apply flex items-center justify-center font-mono text-sm font-medium
+           rounded-lg border transition-all duration-100;
+    background: hsl(var(--key-bg));
+    border-color: hsl(var(--key-border));
+    color: hsl(var(--foreground));
+    min-width: 2.5rem;
+    height: 2.5rem;
+    box-shadow: 0 2px 0 hsl(var(--key-border));
+  }
+
+  .key-active {
+    background: hsl(var(--key-active));
+    color: hsl(var(--primary-foreground));
+    transform: translateY(2px);
+    box-shadow: none;
+  }
+
+  .key-error {
+    background: hsl(var(--key-error));
+    color: hsl(var(--destructive-foreground));
+  }
+
+  .stat-card {
+    @apply bg-card/80 backdrop-blur-sm rounded-xl p-4 border border-border/50;
+    box-shadow: var(--shadow-card);
+  }
+
+  .stat-value {
+    @apply text-3xl font-bold tabular-nums;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glow-effect {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+@layer utilities {
+  .animate-caret {
+    animation: caret-blink 1s step-end infinite;
+  }
+
+  @keyframes caret-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  .animate-pop {
+    animation: pop 0.15s ease-out;
+  }
+
+  @keyframes pop {
+    0% { transform: scale(0.95); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+  }
+
+  .animate-shake {
+    animation: shake 0.3s ease-in-out;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    75% { transform: translateX(4px); }
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.4s ease-out;
+  }
+
+  @keyframes slide-up {
+    from { 
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to { 
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
